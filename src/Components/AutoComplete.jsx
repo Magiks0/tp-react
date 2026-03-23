@@ -6,9 +6,10 @@ export default function AutoComplete({ data, redirectElement }) {
 
   const complete = (value) => {
     setOpen(value.length > 0);
-    setFilterData(
+      setFilterData(
       data.filter((item) =>
-        item.name.toLowerCase().includes(value.toLowerCase())
+          item.name.toLowerCase().includes(value.toLowerCase()) ||
+          item.ingredients.includes(value)
       )
     );
   };

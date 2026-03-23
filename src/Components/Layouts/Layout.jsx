@@ -13,7 +13,9 @@ export default function Layout() {
    }, []);
   
   const redirectToElement = (item) => {
-    console.log(item);
+    if (Object.keys(item).includes('cuisine')) {
+      navigate(`recipes/${item.id}`)
+    }
   }
   
     return (
